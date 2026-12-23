@@ -4,7 +4,34 @@ An interactive 3D magnetic field simulator. Place permanent magnets, drag and ro
 and watch the field lines update in real time. Then press **Play** and watch them move:
 attract, repel, snap together, spin on bearings and slide on rails.
 
+![A bar magnet circling and turning beside another, with the field lines between them reshaping as it moves](docs/media/drag.gif)
+
+Red is north, blue is south. Lines run from north to south, and their colour shows how
+strong the field is, from blue (weak) through green and yellow to white (strong).
+
 I called it frolic because I wanted people to enjoy running around and playing in fields.
+
+## What it looks like
+
+**Press Play and the forces take over.** Nothing here is scripted: the motion comes from
+the magnetic forces, plus gravity and friction where a scene uses them.
+
+| | |
+| --- | --- |
+| ![Two wooden discs ringed with magnets turning in opposite directions](docs/media/gears.gif) | ![A magnetic needle swinging into line beside a large bar magnet](docs/media/compass.gif) |
+| **Magnetic gears.** A motor turns the left rotor; its magnets drive the right one without touching it. | **Compass needle.** It swings into line with the field, overshoots and settles. |
+| ![Loose magnets falling and snapping together into a clump](docs/media/drop.gif) | ![Five cubes in a row with a dense field below and a sparse one above](docs/media/halbach.png) |
+| **Magnets dropped on the ground.** They fall, find each other and snap together. | **Halbach array.** Turning each cube 90° from the last pushes most of the field to one side. |
+| ![Two bar magnets with north poles facing, their field lines squeezed out sideways](docs/media/repelling.png) | ![Three magnets in a U shape with field lines arching between the tips](docs/media/horseshoe.png) |
+| **Two bars, repelling.** North faces north, and the field squeezes out sideways. | **Horseshoe.** Three blocks concentrate the field between the two tips. |
+
+All of these are built-in examples. Open them from the side panel, then drag things around:
+
+![The Frolic window: a side panel with scene, simulation and magnet controls, next to a bar, a cylinder and a sphere surrounded by field lines](docs/media/app.png)
+
+## Running it
+
+You need [Rust](https://rustup.rs).
 
 ```sh
 cargo run --release      # or `cargo run` (dev builds are optimized enough to be smooth)
@@ -209,6 +236,8 @@ crates/
     persistence.rs open/save dialogs, drag-and-drop, unsaved-change tracking
     presets.rs     magnet kinds; embeds the example scenes from scenes/
     devtools.rs    FROLIC_PRESET / FROLIC_PLAY / FROLIC_SCREENSHOT / FROLIC_SAVE hooks for automated checks
+    record.rs      records the pictures in this README, frame by frame
+docs/media/      those pictures, and record.sh, which regenerates them
 scenes/          example scenes, also the community gallery
 ```
 

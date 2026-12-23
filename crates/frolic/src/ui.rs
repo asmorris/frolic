@@ -27,7 +27,7 @@ impl Plugin for UiPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<UiState>()
             .init_resource::<RingPreview>()
-            .add_systems(EguiContextPass, side_panel)
+            .add_systems(EguiContextPass, side_panel.run_if(crate::record::show_panel))
             .add_systems(Update, draw_ring_preview);
     }
 }
@@ -291,11 +291,11 @@ fn side_panel(
 
                     ui.horizontal(|ui| {
                         let w = split(ui, 2);
-                        let undo = ui.add_enabled_ui(history.can_undo() && !active, |ui| ui.add_sized([w, ROW_H], egui::Button::new("↶ Undo"))).inner;
+                        let undo = ui.add_enabled_ui(history.can_undo() && !active, |ui| ui.add_sized([w, ROW_H], egui::Button::new("Undo"))).inner;
                         if undo.on_hover_text("⌘Z / Ctrl+Z").clicked() {
                             history_commands.write(HistoryCommand::Undo);
                         }
-                        let redo = ui.add_enabled_ui(history.can_redo() && !active, |ui| ui.add_sized([w, ROW_H], egui::Button::new("↷ Redo"))).inner;
+                        let redo = ui.add_enabled_ui(history.can_redo() && !active, |ui| ui.add_sized([w, ROW_H], egui::Button::new("Redo"))).inner;
                         if redo.on_hover_text("⇧⌘Z / Ctrl+Y").clicked() {
                             history_commands.write(HistoryCommand::Redo);
                         }

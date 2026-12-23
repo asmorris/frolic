@@ -236,7 +236,8 @@ fn build(scene: &SceneQuery, gravity: bool, friction: bool) -> Running {
 }
 
 fn advance(time: Res<Time>, mut sim: ResMut<SimState>, mut transforms: Query<&mut Transform, Movable>) {
-    if sim.mode != SimMode::Playing {
+    // No time passes between updates while a recorded frame is being read back.
+    if sim.mode != SimMode::Playing || time.delta().is_zero() {
         return;
     }
     let speed = sim.speed.clamp(*SPEED_RANGE.start(), *SPEED_RANGE.end()) as f64;

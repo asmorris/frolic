@@ -10,6 +10,7 @@ mod magnets;
 mod meshgen;
 mod persistence;
 mod presets;
+mod record;
 mod scene_file;
 mod sim;
 mod theme;
@@ -42,6 +43,7 @@ fn main() {
             presets::PresetPlugin,
             persistence::PersistencePlugin,
             devtools::DevToolsPlugin,
+            record::RecordPlugin,
         ))
         .run();
 }
