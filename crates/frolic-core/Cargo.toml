@@ -7,4 +7,5 @@ license.workspace = true
 
 [dependencies]
 glam.workspace = true
+rapier3d-f64 = "0.36"
 rayon.workspace = true

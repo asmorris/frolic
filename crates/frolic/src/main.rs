@@ -1,14 +1,17 @@
 //! Frolic: an interactive 3D magnetic field simulator.
 
+mod bodies;
 mod camera;
 mod devtools;
 mod field;
+mod history;
 mod interaction;
 mod magnets;
 mod meshgen;
 mod persistence;
 mod presets;
 mod scene_file;
+mod sim;
 mod theme;
 mod ui;
 
@@ -30,6 +33,9 @@ fn main() {
         .add_plugins((
             camera::CameraPlugin,
             magnets::MagnetPlugin,
+            bodies::BodiesPlugin,
+            sim::SimPlugin,
+            history::HistoryPlugin,
             field::FieldPlugin,
             interaction::InteractionPlugin,
             ui::UiPlugin,

@@ -1,6 +1,7 @@
 //! Magnet entities: the ECS-side description of a magnet and its conversion to the
 //! physics core.
 
+use crate::bodies::{Group, Physical};
 use crate::meshgen;
 use bevy::math::{DQuat, DVec3};
 use bevy::prelude::*;
@@ -21,7 +22,7 @@ impl Plugin for MagnetPlugin {
 /// A uniformly magnetized permanent magnet. Its pose is the entity's [`Transform`]
 /// (translation + rotation; scale is ignored, size lives in `shape`).
 #[derive(Component, Clone, Debug, PartialEq)]
-#[require(Transform, Visibility)]
+#[require(Transform, Visibility, Physical, Group)]
 pub struct MagnetBody {
     pub name: String,
     pub shape: Shape,
@@ -72,12 +73,12 @@ pub fn same_rotation(a: Quat, b: Quat) -> bool {
     (a - b).length() < 2e-5 || (a + b).length() < 2e-5
 }
 
-/// Cast a world-space ray against a magnet; returns the hit distance.
-pub fn ray_hit(body: &MagnetBody, t: &Transform, origin: Vec3, dir: Vec3) -> Option<f32> {
+/// Cast a world-space ray against a shape placed at `t`; returns the hit distance.
+pub fn ray_hit(shape: &Shape, t: &Transform, origin: Vec3, dir: Vec3) -> Option<f32> {
     let inv: DQuat = t.rotation.as_dquat().inverse();
     let o = inv * (origin - t.translation).as_dvec3();
     let d = inv * dir.as_dvec3();
-    body.shape.ray_intersect(o, d).map(|t| t as f32)
+    shape.ray_intersect(o, d).map(|t| t as f32)
 }
 
 #[cfg(test)]
@@ -95,8 +96,102 @@ mod tests {
     }
 }
 
-#[derive(Resource, Default)]
-pub struct Selection(pub Option<Entity>);
+/// What is selected: any number of magnets, objects and pivots. The most recently
+/// selected one is the *primary*, which the inspector shows when only one is selected.
+#[derive(Resource, Default, Debug, Clone, PartialEq)]
+pub struct Selection {
+    items: Vec<Entity>,
+}
+
+impl Selection {
+    pub fn primary(&self) -> Option<Entity> {
+        self.items.last().copied()
+    }
+
+    pub fn single(&self) -> Option<Entity> {
+        if self.items.len() == 1 { self.primary() } else { None }
+    }
+
+    pub fn contains(&self, e: Entity) -> bool {
+        self.items.contains(&e)
+    }
+
+    pub fn len(&self) -> usize {
+        self.items.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
+
+    pub fn entities(&self) -> &[Entity] {
+        &self.items
+    }
+
+    /// Select just `e` (or nothing).
+    pub fn set(&mut self, e: Option<Entity>) {
+        self.items.clear();
+        self.items.extend(e);
+    }
+
+    /// Add `e`, making it the primary.
+    pub fn add(&mut self, e: Entity) {
+        self.items.retain(|x| *x != e);
+        self.items.push(e);
+    }
+
+    /// Add `e` if it isn't selected, remove it if it is.
+    pub fn toggle(&mut self, e: Entity) {
+        if self.contains(e) {
+            self.items.retain(|x| *x != e);
+        } else {
+            self.items.push(e);
+        }
+    }
+
+    pub fn clear(&mut self) {
+        self.items.clear();
+    }
+
+    pub fn retain(&mut self, keep: impl FnMut(&Entity) -> bool) {
+        self.items.retain(keep);
+    }
+
+    /// A click on a list row or in the view: with ⌘/Ctrl held it adds to or removes from
+    /// the selection, otherwise it selects just that (or deselects it if it was the only
+    /// thing selected, for list rows).
+    pub fn click(&mut self, e: Entity, extend: bool, toggle_single: bool) {
+        if extend {
+            self.toggle(e);
+        } else if toggle_single && self.single() == Some(e) {
+            self.clear();
+        } else {
+            self.set(Some(e));
+        }
+    }
+}
+
+#[cfg(test)]
+mod selection_tests {
+    use super::*;
+
+    #[test]
+    fn selection_tracks_primary_and_toggles() {
+        let (a, b, c) = (Entity::from_raw(1), Entity::from_raw(2), Entity::from_raw(3));
+        let mut s = Selection::default();
+        s.click(a, false, true);
+        assert_eq!(s.single(), Some(a));
+        s.click(b, true, true);
+        s.click(c, true, true);
+        assert_eq!((s.len(), s.primary(), s.single()), (3, Some(c), None));
+        s.click(b, true, true);
+        assert!(!s.contains(b));
+        s.click(a, false, true);
+        assert_eq!(s.single(), Some(a));
+        s.click(a, false, true);
+        assert!(s.is_empty());
+    }
+}
 
 /// Hands out "Bar 1", "Bar 2", … names.
 #[derive(Resource, Default)]
@@ -120,8 +215,9 @@ impl NameCounter {
     }
 }
 
+/// The shared material for magnets and solids: colours come from the vertices.
 #[derive(Resource)]
-struct MagnetMaterial(Handle<StandardMaterial>);
+pub struct MagnetMaterial(pub Handle<StandardMaterial>);
 
 fn setup_material(mut commands: Commands, mut materials: ResMut<Assets<StandardMaterial>>) {
     // White base colour: the pole colours come from per-vertex colours.

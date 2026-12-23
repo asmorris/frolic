@@ -1,0 +1,195 @@
+{
+  "format": "frolic-scene",
+  "version": 1,
+  "name": "Magnets dropped on the ground",
+  "description": "Loose magnets above a floor, with gravity on. Press Play: they fall, find each other and snap into a clump.",
+  "camera": {
+    "focus": [
+      0.0,
+      1.5,
+      0.0
+    ],
+    "yaw_deg": 25.0,
+    "pitch_deg": 28.0,
+    "distance": 18.0
+  },
+  "magnets": [
+    {
+      "name": "Cube 1",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -2.2,
+        0.5,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Cube 2",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        1.6,
+        2.5,
+        0.4
+      ],
+      "rotation": {
+        "yaw_deg": 30.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 20.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Cube 3",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        0.2,
+        4.5,
+        -1.6
+      ],
+      "rotation": {
+        "yaw_deg": -50.0,
+        "pitch_deg": 25.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Sphere 1",
+      "shape": {
+        "type": "sphere",
+        "radius": 0.6
+      },
+      "position": [
+        -0.6,
+        3.2,
+        1.8
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Sphere 2",
+      "shape": {
+        "type": "sphere",
+        "radius": 0.6
+      },
+      "position": [
+        2.8,
+        0.6,
+        -1.4
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Bar 1",
+      "shape": {
+        "type": "block",
+        "size": [
+          3.0,
+          0.8,
+          0.8
+        ]
+      },
+      "position": [
+        -1.0,
+        6.0,
+        -0.4
+      ],
+      "rotation": {
+        "yaw_deg": 15.0,
+        "pitch_deg": 0.0,
+        "roll_deg": -35.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "solids": [
+    {
+      "name": "Ground",
+      "shape": {
+        "type": "ground"
+      },
+      "material": "wood",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "physics": {
+        "immovable": true
+      }
+    }
+  ],
+  "gravity": true
+}

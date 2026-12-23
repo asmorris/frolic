@@ -1,0 +1,447 @@
+{
+  "format": "frolic-scene",
+  "version": 1,
+  "name": "Spiral magnet motor",
+  "description": "A would-be perpetual motion machine, built as well as the idea allows, and why it stops. A curved runner magnet on a heavy brass flywheel is drawn round a spiral of ten arc magnets whose gap narrows all the way round, the idea behind the V-gate motor. The runner spans exactly one segment, joint included, so the joints cancel and the pull stays smooth and forward for over 300\u00b0. Press Play: it gathers speed for almost a full turn, then the closest part of the spiral holds it back. Climbing out of that sticky point costs exactly the energy the ramp gave, so it stalls about 10\u00b0 short of where it started and swings back and forth until, after about two minutes, the bearing brings it to rest there. Turn friction off and it swings forever without once completing a turn.",
+  "camera": {
+    "focus": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw_deg": 0.0,
+    "pitch_deg": 60.0,
+    "distance": 32.0
+  },
+  "magnets": [
+    {
+      "name": "Runner",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 2.3,
+        "outer_radius": 3.2,
+        "height": 1.0,
+        "angle_deg": 30.0
+      },
+      "position": [
+        2.3512,
+        0.9,
+        -1.4127
+      ],
+      "rotation": {
+        "yaw_deg": 31.0,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.45,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 100
+      }
+    },
+    {
+      "name": "Stator 1",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 6.4655,
+        "outer_radius": 7.2655,
+        "height": 1.0,
+        "angle_deg": 27.2869
+      },
+      "position": [
+        6.184,
+        0.9,
+        1.6844
+      ],
+      "rotation": {
+        "yaw_deg": -26.0541,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Stator 2",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 5.8299,
+        "outer_radius": 6.6299,
+        "height": 1.0,
+        "angle_deg": 27.306
+      },
+      "position": [
+        4.114,
+        0.9,
+        4.1537
+      ],
+      "rotation": {
+        "yaw_deg": -54.8057,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Stator 3",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 5.3174,
+        "outer_radius": 6.1174,
+        "height": 1.0,
+        "angle_deg": 27.3539
+      },
+      "position": [
+        1.3695,
+        0.9,
+        5.2186
+      ],
+      "rotation": {
+        "yaw_deg": -83.5919,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Stator 4",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 4.9041,
+        "outer_radius": 5.7041,
+        "height": 1.0,
+        "angle_deg": 27.4258
+      },
+      "position": [
+        -1.3284,
+        0.9,
+        4.8557
+      ],
+      "rotation": {
+        "yaw_deg": -112.4405,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Stator 5",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 4.5708,
+        "outer_radius": 5.3708,
+        "height": 1.0,
+        "angle_deg": 27.5154
+      },
+      "position": [
+        -3.3721,
+        0.9,
+        3.3379
+      ],
+      "rotation": {
+        "yaw_deg": -141.3731,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Stator 6",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 4.3021,
+        "outer_radius": 5.1021,
+        "height": 1.0,
+        "angle_deg": 27.6157
+      },
+      "position": [
+        -4.3647,
+        0.9,
+        1.1472
+      ],
+      "rotation": {
+        "yaw_deg": -170.4044,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Stator 7",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 4.0856,
+        "outer_radius": 4.8856,
+        "height": 1.0,
+        "angle_deg": 27.7201
+      },
+      "position": [
+        -4.1748,
+        0.9,
+        -1.1382
+      ],
+      "rotation": {
+        "yaw_deg": 160.4578,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Stator 8",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 3.9114,
+        "outer_radius": 4.7114,
+        "height": 1.0,
+        "angle_deg": 27.823
+      },
+      "position": [
+        -2.9431,
+        0.9,
+        -2.966
+      ],
+      "rotation": {
+        "yaw_deg": 131.2124,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Stator 9",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 3.7712,
+        "outer_radius": 4.5712,
+        "height": 1.0,
+        "angle_deg": 27.9204
+      },
+      "position": [
+        -1.0373,
+        0.9,
+        -3.9244
+      ],
+      "rotation": {
+        "yaw_deg": 101.8629,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Stator 10",
+      "shape": {
+        "type": "arc",
+        "inner_radius": 3.6585,
+        "outer_radius": 4.4585,
+        "height": 1.0,
+        "angle_deg": 28.0095
+      },
+      "position": [
+        1.037,
+        0.9,
+        -3.8255
+      ],
+      "rotation": {
+        "yaw_deg": 72.4167,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    }
+  ],
+  "solids": [
+    {
+      "id": 100,
+      "name": "Hub",
+      "shape": {
+        "type": "cylinder",
+        "radius": 3.0,
+        "height": 0.8
+      },
+      "material": "wood",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "physics": {
+        "glued_to": 102
+      }
+    },
+    {
+      "name": "Axle",
+      "shape": {
+        "type": "cylinder",
+        "radius": 0.5,
+        "height": 1.6
+      },
+      "material": "stainless",
+      "position": [
+        0.0,
+        -0.8,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "physics": {
+        "glued_to": 102
+      }
+    },
+    {
+      "id": 102,
+      "name": "Flywheel",
+      "shape": {
+        "type": "cylinder",
+        "radius": 9.0,
+        "height": 0.6
+      },
+      "material": "brass",
+      "position": [
+        0.0,
+        -1.6,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      }
+    },
+    {
+      "id": 101,
+      "name": "Stator deck",
+      "shape": {
+        "type": "ring",
+        "inner_radius": 3.35,
+        "outer_radius": 7.7677,
+        "height": 0.8
+      },
+      "material": "wood",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      },
+      "physics": {
+        "immovable": true
+      }
+    }
+  ],
+  "joints": [
+    {
+      "name": "Bearing",
+      "type": "hinge",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "body": 102,
+      "damping": 5e-05,
+      "friction": 0.0005
+    }
+  ]
+}

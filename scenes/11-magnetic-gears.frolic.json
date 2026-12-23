@@ -1,0 +1,580 @@
+{
+  "format": "frolic-scene",
+  "version": 1,
+  "name": "Magnetic gears",
+  "description": "Two rotors that never touch. A motor turns the left one; the alternating poles of its ring pull the right one round in the opposite direction, like meshing gear teeth. Slow the motor's strength right down, or speed it up, to make the coupling slip.",
+  "camera": {
+    "focus": [
+      0.0,
+      0.5,
+      0.0
+    ],
+    "yaw_deg": 0.0,
+    "pitch_deg": 55.0,
+    "distance": 26.0
+  },
+  "magnets": [
+    {
+      "name": "Left magnet 1",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -1.3,
+        0.75,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 100
+      }
+    },
+    {
+      "name": "Left magnet 2",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -2.2958,
+        0.75,
+        2.4042
+      ],
+      "rotation": {
+        "yaw_deg": -45.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 100
+      }
+    },
+    {
+      "name": "Left magnet 3",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -4.7,
+        0.75,
+        3.4
+      ],
+      "rotation": {
+        "yaw_deg": -90.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 100
+      }
+    },
+    {
+      "name": "Left magnet 4",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -7.1042,
+        0.75,
+        2.4042
+      ],
+      "rotation": {
+        "yaw_deg": -135.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 100
+      }
+    },
+    {
+      "name": "Left magnet 5",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -8.1,
+        0.75,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": -180.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 100
+      }
+    },
+    {
+      "name": "Left magnet 6",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -7.1042,
+        0.75,
+        -2.4042
+      ],
+      "rotation": {
+        "yaw_deg": -225.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 100
+      }
+    },
+    {
+      "name": "Left magnet 7",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -4.7,
+        0.75,
+        -3.4
+      ],
+      "rotation": {
+        "yaw_deg": -270.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 100
+      }
+    },
+    {
+      "name": "Left magnet 8",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -2.2958,
+        0.75,
+        -2.4042
+      ],
+      "rotation": {
+        "yaw_deg": -315.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 100
+      }
+    },
+    {
+      "name": "Right magnet 1",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        8.1,
+        0.75,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Right magnet 2",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        7.1042,
+        0.75,
+        2.4042
+      ],
+      "rotation": {
+        "yaw_deg": -45.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Right magnet 3",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        4.7,
+        0.75,
+        3.4
+      ],
+      "rotation": {
+        "yaw_deg": -90.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Right magnet 4",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        2.2958,
+        0.75,
+        2.4042
+      ],
+      "rotation": {
+        "yaw_deg": -135.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Right magnet 5",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        1.3,
+        0.75,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": -180.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Right magnet 6",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        2.2958,
+        0.75,
+        -2.4042
+      ],
+      "rotation": {
+        "yaw_deg": -225.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Right magnet 7",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        4.7,
+        0.75,
+        -3.4
+      ],
+      "rotation": {
+        "yaw_deg": -270.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    },
+    {
+      "name": "Right magnet 8",
+      "shape": {
+        "type": "block",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        7.1042,
+        0.75,
+        -2.4042
+      ],
+      "rotation": {
+        "yaw_deg": -315.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "glued_to": 101
+      }
+    }
+  ],
+  "solids": [
+    {
+      "id": 100,
+      "name": "Left rotor",
+      "shape": {
+        "type": "cylinder",
+        "radius": 4.0,
+        "height": 0.5
+      },
+      "material": "wood",
+      "position": [
+        -4.7,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      }
+    },
+    {
+      "id": 101,
+      "name": "Right rotor",
+      "shape": {
+        "type": "cylinder",
+        "radius": 4.0,
+        "height": 0.5
+      },
+      "material": "wood",
+      "position": [
+        4.7,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": -90.0,
+        "roll_deg": 0.0
+      }
+    }
+  ],
+  "joints": [
+    {
+      "name": "Left bearing (motor)",
+      "type": "hinge",
+      "position": [
+        -4.7,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "body": 100,
+      "damping": 2e-06,
+      "drive": {
+        "speed": 30.0,
+        "max_effort": 0.02
+      },
+      "friction": 2e-05
+    },
+    {
+      "name": "Right bearing",
+      "type": "hinge",
+      "position": [
+        4.7,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "body": 101,
+      "damping": 5e-06,
+      "friction": 2e-05
+    }
+  ]
+}

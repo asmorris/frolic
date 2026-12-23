@@ -1,0 +1,95 @@
+{
+  "format": "frolic-scene",
+  "version": 1,
+  "name": "Compass needle",
+  "description": "A thin magnet on a pivot through its centre, beside a large fixed magnet. Press Play: the needle swings into line with the field, overshoots, and settles. Drag the big magnet somewhere else and play again.",
+  "camera": {
+    "focus": [
+      -2.0,
+      0.0,
+      0.0
+    ],
+    "yaw_deg": 0.0,
+    "pitch_deg": 50.0,
+    "distance": 18.0
+  },
+  "magnets": [
+    {
+      "id": 1,
+      "name": "Needle",
+      "shape": {
+        "type": "block",
+        "size": [
+          3.0,
+          0.4,
+          0.4
+        ]
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 75.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Big magnet",
+      "shape": {
+        "type": "block",
+        "size": [
+          4.0,
+          1.0,
+          1.0
+        ]
+      },
+      "position": [
+        -7.0,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "remanence_tesla": 1.3,
+      "magnetization": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "physics": {
+        "immovable": true
+      }
+    }
+  ],
+  "joints": [
+    {
+      "name": "Pivot",
+      "type": "hinge",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0
+      },
+      "body": 1,
+      "damping": 1e-06,
+      "friction": 2e-06
+    }
+  ]
+}

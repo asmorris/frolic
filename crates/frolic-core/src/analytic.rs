@@ -12,7 +12,7 @@
 //! which uses the Derby–Olbert ideal-solenoid formula (current model, gives B directly).
 
 use crate::special::cel;
-use glam::DVec3;
+use glam::{DVec2, DVec3};
 use std::f64::consts::{FRAC_1_PI, PI};
 
 const INV_4PI: f64 = 0.25 * FRAC_1_PI;
@@ -92,8 +92,10 @@ fn cuboid_field_z(p: DVec3, half: DVec3, jz: f64) -> DVec3 {
     for (zk, charge_sign) in [(half.z, 1.0), (-half.z, -1.0)] {
         let mut z = p.z - zk;
         if z.abs() < tiny {
-            // Sitting in the plane of a face: nudge off it (choose the side consistently).
-            z = tiny;
+            // Sitting in the plane of a face: nudge off it, to the outside. B's normal
+            // component is continuous there, and the caller adds +J only strictly inside,
+            // so the outside limit is the one that stays consistent.
+            z = charge_sign * tiny;
         }
         let z2 = z * z;
         let mut face = DVec3::ZERO;
@@ -239,6 +241,127 @@ fn gauss_legendre_8(f: &impl Fn(f64) -> DVec3, a: f64, b: f64) -> DVec3 {
         sum += W[i] * (f(mid - half * X[i]) + f(mid + half * X[i]));
     }
     half * sum
+}
+
+// ---------------------------------------------------------------------------------------
+// Arc segment
+// ---------------------------------------------------------------------------------------
+
+/// Widest angle one flat facet of an arc segment's curved faces may span.
+const ARC_FACET: f64 = 5.0 * PI / 180.0;
+const ARC_MAX_FACETS: usize = 72;
+const ARC_MAX_CORNERS: usize = 2 * (ARC_MAX_FACETS + 1);
+
+/// Uniformly magnetized arc segment: the part of a ring (axis along Z through the
+/// origin, radii `inner`..`outer`, height `2·half_height`) within `half_angle` of the +X
+/// axis. Unlike the other functions here, `q` is measured from the ring's centre, not
+/// from the body's.
+///
+/// Charge on a curved face has no closed-form field, so the curved faces are cut into
+/// flat facets at most [`ARC_FACET`] wide, set out so that the faceted body has exactly
+/// the segment's volume. Every face of that polyhedron is a uniformly charged polygon,
+/// whose field is exact: a solid-angle term along its normal plus a logarithm for each
+/// edge. The facets stray from the true surface by under 1/1500 of its radius, so the
+/// difference shows only that close to it.
+pub fn arc_field(q: DVec3, inner: f64, outer: f64, half_height: f64, half_angle: f64, j: DVec3) -> DVec3 {
+    let n = ((2.0 * half_angle / ARC_FACET).ceil() as usize).clamp(2, ARC_MAX_FACETS);
+    let step = 2.0 * half_angle / n as f64;
+    let scale = (step / step.sin()).sqrt();
+    // The cross-section, anticlockwise about +Z: out along the outer arc, back along the
+    // inner one.
+    let count = 2 * (n + 1);
+    let mut corner = [DVec2::ZERO; ARC_MAX_CORNERS];
+    for k in 0..=n {
+        let (s, c) = (-half_angle + k as f64 * step).sin_cos();
+        corner[k] = outer * scale * DVec2::new(c, s);
+        corner[count - 1 - k] = inner * scale * DVec2::new(c, s);
+    }
+    // Heights of the top and bottom faces above q, and each corner relative to q in plan
+    // with its distance from q at the top and at the bottom.
+    let (zt, zb) = (half_height - q.z, -half_height - q.z);
+    let mut d = [DVec2::ZERO; ARC_MAX_CORNERS];
+    let (mut rt, mut rb) = ([0.0; ARC_MAX_CORNERS], [0.0; ARC_MAX_CORNERS]);
+    for m in 0..count {
+        d[m] = corner[m] - q.truncate();
+        let l2 = d[m].length_squared();
+        rt[m] = (l2 + zt * zt).sqrt();
+        rb[m] = (l2 + zb * zb).sqrt();
+    }
+    // Side face m runs from corner m to corner m + 1: its direction in plan, length,
+    // and surface charge J·n̂ for its outward normal n̂ = (u.y, -u.x).
+    let mut u = [DVec2::ZERO; ARC_MAX_CORNERS];
+    let (mut len, mut sigma) = ([0.0; ARC_MAX_CORNERS], [0.0; ARC_MAX_CORNERS]);
+    for m in 0..count {
+        let e = corner[(m + 1) % count] - corner[m];
+        len[m] = e.length();
+        u[m] = e / len[m];
+        sigma[m] = j.x * u[m].y - j.y * u[m].x;
+    }
+
+    // Σ over faces of σ·(Ω·n̂ + Σ over its edges of m̂·∫dl/R), where m̂ is the edge's
+    // outward normal within the face. Each edge is shared by two faces, so its integral
+    // is taken once with both faces' terms.
+    let mut h = DVec3::ZERO;
+    for m in 0..count {
+        let (next, prev) = ((m + 1) % count, (m + count - 1) % count);
+        let normal = DVec3::new(u[m].y, -u[m].x, 0.0);
+        // Top and bottom edges of side face m (top face σ = Jz, bottom face σ = -Jz).
+        h += edge_log(rt[m], rt[next], len[m]) * (j.z * normal + sigma[m] * DVec3::Z);
+        h += edge_log(rb[m], rb[next], len[m]) * (-j.z * normal - sigma[m] * DVec3::Z);
+        // The upright edge at corner m, between side faces m - 1 and m.
+        let across = sigma[prev] * u[prev] - sigma[m] * u[m];
+        h += edge_log(rb[m], rt[m], 2.0 * half_height) * across.extend(0.0);
+        if sigma[m] != 0.0 {
+            let (a, b) = (d[m].extend(zb), d[next].extend(zb));
+            let (c, e) = (d[next].extend(zt), d[m].extend(zt));
+            let omega = solid_angle(a, b, c, rb[m], rb[next], rt[next]) + solid_angle(a, c, e, rb[m], rt[next], rt[m]);
+            h += sigma[m] * omega * normal;
+        }
+    }
+    if j.z != 0.0 {
+        // The top and bottom faces, taken as the trapezoids between neighbouring facets.
+        // Each is convex, so from a point level with a face but off it every piece
+        // subtends exactly zero.
+        let mut omega = 0.0;
+        for k in 0..n {
+            let (o0, o1, i1, i0) = (k, k + 1, count - 2 - k, count - 1 - k);
+            for (z, r, sign) in [(zt, &rt, 1.0), (zb, &rb, -1.0)] {
+                omega += sign
+                    * (flat_solid_angle(d[o0], d[o1], d[i1], z, r[o0], r[o1], r[i1])
+                        + flat_solid_angle(d[o0], d[i1], d[i0], z, r[o0], r[i1], r[i0]));
+            }
+        }
+        h += j.z * omega * DVec3::Z;
+    }
+
+    let mut b = INV_4PI * h;
+    let r = q.truncate().length();
+    if q.z.abs() < half_height && r > inner && r < outer && q.y.abs().atan2(q.x) < half_angle {
+        b += j;
+    }
+    b
+}
+
+/// `∫ dl / R` along a straight edge of length `len` whose ends are `ra` and `rb` away.
+fn edge_log(ra: f64, rb: f64, len: f64) -> f64 {
+    (2.0 * len / (ra + rb - len)).ln_1p()
+}
+
+/// Solid angle of the triangle with corners `a`, `b`, `c` (relative to the observer, at
+/// distances `ra`, `rb`, `rc`). Positive when the observer is on the side its normal,
+/// by the right-hand rule round `a → b → c`, faces (Van Oosterom & Strackee).
+fn solid_angle(a: DVec3, b: DVec3, c: DVec3, ra: f64, rb: f64, rc: f64) -> f64 {
+    let den = ra * rb * rc + a.dot(b) * rc + a.dot(c) * rb + b.dot(c) * ra;
+    -2.0 * a.dot(b.cross(c)).atan2(den)
+}
+
+/// [`solid_angle`] of a triangle in the plane `z` above the observer, its corners given
+/// in plan and its normal taken as +Z. The triple product factorizes here, which keeps
+/// its sign exact for a point level with the plane.
+fn flat_solid_angle(a: DVec2, b: DVec2, c: DVec2, z: f64, ra: f64, rb: f64, rc: f64) -> f64 {
+    let zz = z * z;
+    let den = ra * rb * rc + (a.dot(b) + zz) * rc + (a.dot(c) + zz) * rb + (b.dot(c) + zz) * ra;
+    -2.0 * (z * (b - a).perp_dot(c - a)).atan2(den)
 }
 
 // ---------------------------------------------------------------------------------------
