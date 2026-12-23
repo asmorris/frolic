@@ -5,8 +5,10 @@
 //! up a backlog; while dragging a cheaper trace is requested, and a full-quality trace
 //! follows as soon as the drag ends.
 
+use crate::bodies::{pick_shape, SolidBody};
 use crate::interaction::DragState;
 use crate::magnets::{MagnetBody, Selection};
+use crate::sim::{SimMode, SimState};
 use bevy::prelude::*;
 use frolic_core::{trace_field_lines, FieldLine, FieldScene, TraceParams};
 use std::sync::mpsc::{channel, Receiver, Sender};
@@ -170,16 +172,20 @@ impl FieldWorker {
 
 type ChangedMagnets = (With<MagnetBody>, Or<(Changed<Transform>, Changed<MagnetBody>)>);
 
+#[allow(clippy::too_many_arguments)]
 fn request_recompute(
     changed: Query<(), ChangedMagnets>,
     mut removed: RemovedComponents<MagnetBody>,
     magnets: Query<(&MagnetBody, &Transform)>,
     settings: Res<TraceSettings>,
     drag: Res<DragState>,
+    sim: Res<SimState>,
     worker: Res<FieldWorker>,
     mut state: ResMut<FieldLines>,
 ) {
-    let dragging = drag.is_manipulating();
+    // While magnets are being dragged or are moving on their own, trace a cheaper
+    // preview; the full-quality trace follows once things hold still.
+    let dragging = drag.is_manipulating() || sim.mode == SimMode::Playing;
     let dirty = !changed.is_empty() || removed.read().count() > 0 || settings.is_changed();
     let refine = state.last_sent_interactive && !dragging;
     if !dirty && !refine {
@@ -300,8 +306,28 @@ fn draw_scene_helpers(
     view: Res<ViewSettings>,
     selection: Res<Selection>,
     magnets: Query<(Entity, &MagnetBody, &Transform)>,
+    solids: Query<(Entity, &SolidBody, &Transform)>,
     mut gizmos: Gizmos,
 ) {
+    for (_, body, transform) in selection.entities().iter().filter_map(|e| solids.get(*e).ok()) {
+        let outline = Color::srgb(1.0, 0.85, 0.3);
+        match pick_shape(None, Some(body)) {
+            Some(shape) => {
+                gizmos.cuboid(
+                    Transform::from_translation(transform.translation)
+                        .with_rotation(transform.rotation)
+                        .with_scale(2.0 * shape.half_extents().as_vec3() + Vec3::splat(0.12)),
+                    outline,
+                );
+            }
+            // The ground: mark its origin and which way is up.
+            None => {
+                let up = transform.rotation * Vec3::Y;
+                gizmos.circle(Isometry3d::new(transform.translation, transform.rotation * Quat::from_rotation_x(std::f32::consts::FRAC_PI_2)), 1.5, outline);
+                gizmos.arrow(transform.translation, transform.translation + up * 1.5, outline);
+            }
+        }
+    }
     if view.show_grid {
         let floor = magnets
             .iter()
@@ -317,7 +343,7 @@ fn draw_scene_helpers(
         );
     }
     for (entity, body, transform) in &magnets {
-        if Some(entity) == selection.0 {
+        if selection.contains(entity) {
             let half = body.shape.half_extents().as_vec3();
             gizmos.cuboid(
                 Transform::from_translation(transform.translation)

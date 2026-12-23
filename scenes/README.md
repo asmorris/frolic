@@ -19,7 +19,11 @@ under *Scene → Open example*.
    hyphenated name, such as `magnetic-levitation-ring.frolic.json`, without a number
    prefix; numbers are reserved for the built-in examples.
 
-Please keep scenes under a few hundred magnets so they open quickly for everyone.
+Please keep scenes under a few hundred magnets so they open quickly for everyone. For
+scenes meant to be played, a few dozen magnets is a better limit: every pair of magnets
+in different moving pieces is evaluated every step. Leave the scene in its starting
+layout (press Reset before saving; saving mid-simulation records the starting layout
+anyway) and say in the description what to watch for after pressing Play.
 
 If you'd rather not open a pull request, paste a share code (*Share → Copy share code*)
 into an issue or discussion instead.
